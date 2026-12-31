@@ -18,6 +18,14 @@ output "web_pubsub_lookup_hostname" {
   description = "Map of hostname values across all web_pubsub_lookup, keyed the same as var.web_pubsub_lookup except keys with no hostname are omitted"
   value       = { for k, v in data.azurerm_web_pubsub.web_pubsub_lookup : k => v.hostname if v.hostname != null && length(v.hostname) > 0 }
 }
+output "web_pubsub_lookup_identity" {
+  description = "Map of identity values across all web_pubsub_lookup, keyed the same as var.web_pubsub_lookup except keys with no identity are omitted"
+  value       = { for k, v in data.azurerm_web_pubsub.web_pubsub_lookup : k => v.identity if v.identity != null && length(v.identity) > 0 }
+}
+output "web_pubsub_lookup_live_trace" {
+  description = "Map of live_trace values across all web_pubsub_lookup, keyed the same as var.web_pubsub_lookup except keys with no live_trace are omitted"
+  value       = { for k, v in data.azurerm_web_pubsub.web_pubsub_lookup : k => v.live_trace if v.live_trace != null && length(v.live_trace) > 0 }
+}
 output "web_pubsub_lookup_local_auth_enabled" {
   description = "Map of local_auth_enabled values across all web_pubsub_lookup, keyed the same as var.web_pubsub_lookup except keys with no local_auth_enabled are omitted"
   value       = { for k, v in data.azurerm_web_pubsub.web_pubsub_lookup : k => v.local_auth_enabled if v.local_auth_enabled != null }
